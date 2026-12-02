@@ -1,0 +1,128 @@
+{
+  "description": "Standardized reference black hole catalog for Gray Code Universe / BlackOops testing. Open Question 16 deliverable.",
+  "units": {
+    "mass_kg": "kilograms (SI)",
+    "mass_msun": "solar masses",
+    "mass_uncertainty_msun": "1-sigma uncertainty in solar masses where published",
+    "distance": "as reported by cited source"
+  },
+  "constants_used": {
+    "M_sun_kg": 1.989e30,
+    "note": "Same M_sun as constants.py for consistency"
+  },
+  "categories": {
+    "stellar_mass": [
+      {
+        "name": "Cygnus X-1",
+        "mass_msun": 21.2,
+        "mass_uncertainty_msun": 2.2,
+        "mass_kg": 4.217e31,
+        "type": "stellar-mass, X-ray binary",
+        "reference": "Miller-Jones et al. 2021, Science 371, 1046"
+      },
+      {
+        "name": "GW150914 primary",
+        "mass_msun": 35.6,
+        "mass_uncertainty_msun": 4.8,
+        "mass_kg": 7.081e31,
+        "type": "stellar-mass, merger component",
+        "reference": "LIGO/Virgo 2016, PRL 116, 061102 (GWTC-1 updated)"
+      },
+      {
+        "name": "GW150914 secondary",
+        "mass_msun": 30.6,
+        "mass_uncertainty_msun": 4.4,
+        "mass_kg": 6.086e31,
+        "type": "stellar-mass, merger component",
+        "reference": "LIGO/Virgo 2016, PRL 116, 061102 (GWTC-1 updated)"
+      },
+      {
+        "name": "GW150914 remnant",
+        "mass_msun": 63.1,
+        "mass_uncertainty_msun": 3.3,
+        "mass_kg": 1.255e32,
+        "type": "stellar-mass, merger remnant",
+        "reference": "LIGO/Virgo 2016, PRL 116, 061102 (GWTC-1 updated)"
+      },
+      {
+        "name": "Gaia BH3",
+        "mass_msun": 32.7,
+        "mass_uncertainty_msun": 0.8,
+        "mass_kg": 6.504e31,
+        "type": "stellar-mass, dormant, astrometric",
+        "reference": "Gaia Collaboration 2024, A&A 686, L2"
+      }
+    ],
+    "intermediate_mass": [
+      {
+        "name": "HLX-1 (ESO 243-49)",
+        "mass_msun": 10000.0,
+        "mass_uncertainty_msun": 9000.0,
+        "mass_kg": 1.989e34,
+        "type": "IMBH candidate, hyper-luminous X-ray source",
+        "reference": "Farrell et al. 2009, Nature 460, 73; range 3e3-3e5 Msun"
+      },
+      {
+        "name": "GW190521 remnant",
+        "mass_msun": 142.0,
+        "mass_uncertainty_msun": 16.0,
+        "mass_kg": 2.824e32,
+        "type": "IMBH boundary, merger remnant",
+        "reference": "LIGO/Virgo 2020, PRL 125, 101102"
+      }
+    ],
+    "supermassive": [
+      {
+        "name": "Sgr A*",
+        "mass_msun": 4.297e6,
+        "mass_uncertainty_msun": 1.2e4,
+        "mass_kg": 8.547e36,
+        "type": "SMBH, Milky Way center, EHT imaged",
+        "reference": "GRAVITY Collaboration 2022, A&A 657, L12; EHT 2022, ApJL 930, L12"
+      },
+      {
+        "name": "M87*",
+        "mass_msun": 6.5e9,
+        "mass_uncertainty_msun": 7.0e8,
+        "mass_kg": 1.293e40,
+        "type": "SMBH, first EHT image",
+        "reference": "EHT Collaboration 2019, ApJL 875, L1"
+      },
+      {
+        "name": "TON 618",
+        "mass_msun": 6.6e10,
+        "mass_uncertainty_msun": null,
+        "mass_kg": 1.313e41,
+        "type": "ultramassive, quasar",
+        "reference": "Shemmer et al. 2004, ApJ 614, 547"
+      },
+      {
+        "name": "NGC 1277 candidate",
+        "mass_msun": 1.7e10,
+        "mass_uncertainty_msun": null,
+        "mass_kg": 3.381e40,
+        "type": "SMBH candidate, high mass-to-galaxy ratio",
+        "reference": "van den Bosch et al. 2012, Nature 491, 729 (disputed; see Graham 2016)"
+      }
+    ],
+    "primordial_theoretical": [
+      {
+        "name": "PBH evaporating today",
+        "mass_msun": 5.7e-19,
+        "mass_uncertainty_msun": null,
+        "mass_kg": 1.14e12,
+        "type": "primordial, lifetime = age of universe",
+        "reference": "Carr et al. 2010, PRD 81, 104019"
+      },
+      {
+        "name": "Planck-mass remnant",
+        "mass_msun": 1.09e-38,
+        "mass_uncertainty_msun": null,
+        "mass_kg": 2.176e-8,
+        "type": "theoretical endpoint, 1-bit encoder regime",
+        "reference": "constants.py: m_p = sqrt(hbar c / G)"
+      }
+    ]
+  },
+  "usage": "Load with json.load; pass mass_kg to constants.custom_bh(mass_kg, label) to instantiate EncoderState for each catalog entry."
+}
