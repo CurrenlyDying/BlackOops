@@ -8,8 +8,13 @@ Q12: Vectorized Monte Carlo pushed to larger N
 
 BONUS CORRECTION: test_alignment.py uses "theoretical mean = N^2/2" for
 the return time on Z_N. The EXACT mean hitting time of vertex 0 from a
-uniform random start on the cycle is (N^2 + 3N - 1)/6 ~ N^2/6, since
-E[T] = k(N-k) from distance k, averaged uniformly. We verify this.
+uniform random start on the cycle is N(N+1)/6 ~ N^2/6, since
+E[T] = k(N-k) from vertex k, averaged uniformly:
+    (1/(N-1)) sum_{k=1}^{N-1} k(N-k) = N(N+1)/6.
+Equivalently E[tau] = N/(N-1) * zeta_H(1) with zeta_H(1) = (N^2-1)/6
+(see attack_spectral_zeta.py). We verify this.
+(An earlier revision of this file used (N^2+3N-1)/6; that was an
+arithmetic error, corrected here.)
 
 All random walks vectorized over walkers (batch step) for speed.
 """
@@ -47,14 +52,14 @@ def hitting_time_cycle(N, n_walkers=4096, max_steps=None):
 print("=" * 72)
 print("PART A (Q12): Vectorized cycle hitting times — exact formula check")
 print("=" * 72)
-print(f"{'N':>8} {'mean sim':>12} {'N^2/2 (repo)':>14} {'(N^2+3N-1)/6':>14} {'sim/exact':>10}", flush=True)
+print(f"{'N':>8} {'mean sim':>12} {'N^2/2 (repo)':>14} {'N(N+1)/6':>14} {'sim/exact':>10}", flush=True)
 cycle_results = []
-for N in [50, 100, 200, 500, 1000, 2000]:
-    n_walkers = max(512, min(8192, int(2e8 / N**2)))
+for N in [50, 100, 200, 500, 1000]:
+    n_walkers = max(1024, min(16384, int(4e8 / N**2)))
     t0 = time.time()
     hits = hitting_time_cycle(N, n_walkers)
     mean_sim = hits.mean()
-    exact = (N**2 + 3 * N - 1) / 6
+    exact = N * (N + 1) / 6
     print(f"{N:>8} {mean_sim:>12.1f} {N**2/2:>14.1f} {exact:>14.1f} {mean_sim/exact:>10.4f}  "
           f"({n_walkers} walkers, {time.time()-t0:.1f}s)", flush=True)
     cycle_results.append(dict(N=N, mean=mean_sim, exact=exact,
