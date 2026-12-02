@@ -128,11 +128,18 @@ print(f"""
     cycle Z_N      (repo's model):    ~ N^{fit[0]:.2f}      (degree 2)
     evaporation scaling needed:       ~ N^1.5
   -> N^1.5 sits exactly BETWEEN the cycle (N^2) and hypercube (N^1).
-     A 2D-torus-like surface gives N log N. No standard Cayley graph
-     gives exactly N^1.5 — consistent with the wiki's statement that
-     the sqrt(N) overhead is NOT a pure graph traversal effect, but
-     (per attack_constant_2084.py) it IS exactly the Hawking/Bekenstein
-     prefactor ratio: S = 640 (ln2)^{{3/2}}/sqrt(pi) * sqrt(N).
+
+  RETRACTION (after external review, Dec 2): an earlier version of
+  this file claimed 'no standard Cayley graph gives exactly N^1.5'.
+  That is FALSE. The anisotropic torus Z_a x Z_{{a^3}} (N = a^4) is a
+  Cayley graph with mean hitting time -> N^1.5/3, and every exponent
+  in [1,2] is reachable via aspect ratio b = a^k (H ~ N^{{2k/(k+1)}}).
+  Verified exactly in attack_anisotropic_torus.py. The sqrt(N)
+  overhead is therefore NOT excluded as a graph-traversal effect —
+  but the aspect ratio (or block split of the Gray code) is a free
+  parameter, not a derivation. The Q1 closed form
+  S = 640 (ln2)^{{3/2}}/sqrt(pi) * sqrt(N) remains exact as an
+  identity of the Hawking/Bekenstein prefactors.
 """)
 
 
@@ -144,7 +151,7 @@ print("PART C (Q4): Scrambling (bit-mixing) time vs alignment time")
 print("=" * 72)
 print("Model: random bit flips on n-bit string; 'scrambled' = every bit")
 print("flipped at least once (coupon collector on n bits).")
-print(f"{'n bits':>8} {'N=2^n':>12} {'t_scramble':>12} {'n ln n':>10} {'t/(n ln n)':>12}", flush=True)
+print(f"{'n bits':>8} {'N=2^n':>12} {'t_scramble':>12} {'n H_n':>10} {'t/(n H_n)':>12}", flush=True)
 scramble_results = []
 for n in [8, 16, 32, 64, 128, 256, 512]:
     n_walkers = 4096
@@ -165,7 +172,7 @@ for n in [8, 16, 32, 64, 128, 256, 512]:
         done |= now_done
     N = 2**n
     mean = t_done.mean()
-    cc = n * np.log(n)
+    cc = n * sum(1.0 / k for k in range(1, n + 1))  # exact coupon collector n*H_n
     print(f"{n:>8} {N:>12} {mean:>12.1f} {cc:>10.1f} {mean/cc:>12.4f}", flush=True)
     scramble_results.append(dict(n=n, N=N, t_scramble=mean))
 OUT["scrambling"] = scramble_results
@@ -174,11 +181,15 @@ print(f"""
   Scrambling time ~ n ln n = log2(N) * ln(log2(N))  (coupon collector,
   exact mean n*H_n). In Planck-time units this is the fast-scrambling
   behavior: t_scramble ~ ln N (up to log-log), vs alignment t ~ N^2/6.
-  Ratio for solar-mass BH (N ~ 1.5e77):
-    t_align / t_scramble ~ N^2 / (6 * log N log log N) ~ 10^150
-  -> Confirms the wiki's resolution of Open Q4: scrambling happens
-     ~10^150 times faster than alignment; information thermalizes on
-     the horizon LONG before any chance of reaching the singularity.
+
+  CONSISTENT UNITS CAVEAT (fixed after external review of be0ebaa):
+  n here is the number of BITS the walk scrambles. If the scrambling
+  process runs over the same N ~ 1.5e77 horizon bits that the
+  alignment walk uses as positions, the coupon collector is over N
+  'coupons' and t_scramble ~ N ln N, giving t_align/t_scramble ~
+  N/(6 ln N) ~ 10^74 for a solar-mass BH. The earlier 10^150 figure
+  mixed N positions (alignment) with log2 N bits (scrambling).
+  The qualitative conclusion (scrambling << alignment) survives.
 """)
 
 with open("results_geometry_scaling.json", "w") as f:

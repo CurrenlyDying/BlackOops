@@ -24,7 +24,7 @@ Derivation (from constants.py formulas):
 
     ==>  C = 640 * (ln 2)^(3/2) / sqrt(pi)   (exact, no free parameters)
 
-Numerically: 640 * 0.693147...^1.5 / 1.772453... = 208.366...
+Numerically: 640 * 0.693147...^1.5 / 1.772453... = 208.3739
 """
 
 import numpy as np
