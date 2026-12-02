@@ -1,0 +1,43 @@
+{
+  "q6_quantum": {
+    "mean_exponent": 1.0012892317865825,
+    "front_exponent": NaN,
+    "rows": [
+      [
+        16,
+        353.89875377341025,
+        NaN
+      ],
+      [
+        32,
+        710.9746549551736,
+        NaN
+      ],
+      [
+        64,
+        1421.9398881095096,
+        NaN
+      ],
+      [
+        128,
+        2843.8774817554504,
+        NaN
+      ],
+      [
+        256,
+        5687.758094420845,
+        NaN
+      ]
+    ]
+  },
+  "q7_q9_q3": "corrections ~ 1/N; unobservable by >= 80 orders of magnitude",
+  "q10_desitter": {
+    "N_lambda": 1.5693022807712107e+122,
+    "T_dS": 3.832063770730756e-30
+  },
+  "q11_bec": "N ~ 1e3-1e5; sqrt(N) ~ 30-300; the only measurable regime",
+  "q15_verlinde": {
+    "F_over_ma": 1.0000000000000002,
+    "note": "exact but circular; encoder adds 1/N discretization"
+  }
+}

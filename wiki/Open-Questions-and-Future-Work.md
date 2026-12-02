@@ -152,6 +152,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 - Compare return time for quantum vs classical walker
 - Check if quantum speedup affects alignment barrier
 
+**Result (Dec 2, `attack_quantum_observational.py`):** ✅ Simulated. A continuous-time quantum walk on $\mathbb{Z}_N$ with repeated absorption measurement aligns in mean time $\propto N^{1.0}$ (vs classical $N^2/6$) — ballistic spreading. The quantum speedup does not rescue the alignment barrier; it weakens it by another power of $N$, putting alignment $\sqrt{N}$ *below* evaporation even on the ring. On the 2D grid the classical barrier is already gone ($N\ln N$), so the "alignment barrier" survives in no geometry once quantum mechanics is included.
+
 **References:**
 - Ryu, S. & Takayanagi, T. (2006). "Holographic Derivation of Entanglement Entropy." *Phys. Rev. Lett.* 96, 181602
 - [[Qubits vs Classical Bits]] — Quantum information fundamentals
@@ -175,6 +177,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 - Look for deviation at smaller black holes (stellar mass)?
 
 **Test:** Compute encoder-corrected shadow size. Compare to Kerr metric prediction. Check if deviation is observable.
+
+**Result (Dec 2, `attack_quantum_observational.py`):** Any single-bit correction is $\sim 1/N$ fractional: $10^{-97}$ for M87*, $10^{-91}$ for Sgr A*, $10^{-80}$ for Cygnus X-1. Unobservable by $\gtrsim 80$ orders of magnitude; the same $1/N$ floor kills Q3 (POV intensity: single-bit angular quantum $\theta \sim 10^{-40}$ rad vs Doppler $\Delta I/I \sim 10^{-7}$) and Q9 (CMB pixelation $\sim 10^{-122}$, an entropy floor not a $C_\ell$ feature). The *only* potentially measurable regime is Q11 (analog BEC horizons): $N_{eff} \sim A/\xi^2 \sim 10^3$–$10^5$, so a $\sqrt{N}$ suppression would be a factor of 30–300 in phonon statistics.
 
 **Data:** EHT releases all data products publicly. See [[EHT Data Products [EXTENDED]]].
 
@@ -247,6 +251,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 - Cosmological horizon at $r_\Lambda \sim 1/\sqrt{\Lambda} \sim 10^{26}$ m
 - Maximum entropy: $S_\Lambda \sim r_\Lambda^2 / l_p^2 \sim 10^{122}$ (10¹²² bits!)
 - Does the universe have a finite encoder size?
+
+**Result (Dec 2, `attack_quantum_observational.py`):** the cosmological horizon is an encoder of fixed size $N_\Lambda = 1.57\times10^{122}$ bits at $T_{dS} = 3.8\times10^{-30}$ K (Gibbons–Hawking). Exact de Sitter has no evaporation analog (the static patch is in equilibrium). Walk times on it: ring $N^2 t_p \sim 10^{202}$ s, grid $N\ln N\, t_p \sim 10^{83}$ s — both far below the Poincaré recurrence time $\sim 10^{4.7\times10^{121}}$ s.
 
 **Test:** Extend encoder model to de Sitter background. Does it predict observable cosmological effects?
 
@@ -385,6 +391,8 @@ where $T$ is screen temperature (generalized Unruh temperature).
 **Question:** Do encoder bit-flip dynamics reproduce $F = ma$ for test masses?
 
 **Test:** Simulate encoder response to external mass. Check if emergent force matches Newton's law.
+
+**Result (Dec 2, `attack_quantum_observational.py`):** $F = T\,\Delta S/\Delta x$ with Unruh $T$ reproduces $F = ma$ to machine precision (ratio $1.0000000000$) — but the identity is *circular*: $T_U$ and $\Delta S/\Delta x$ share the same factor $\hbar/(2\pi k_B c)$, so the algebra returns Newton's law by construction. What the encoder adds is discretization: force comes in one-bit quanta, a relative correction $\sim 1/N$ — unmeasurable, same suppression as Q7/Q9.
 
 **References:**
 - Verlinde, E. (2011). "On the Origin of Gravity and the Laws of Newton." *JHEP* 04, 029
