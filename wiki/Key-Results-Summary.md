@@ -27,7 +27,7 @@ This page presents the main quantitative findings from the BlackOops computation
 **Interpretation:**
 - The suppression factor follows a **perfect square root law** across 50 orders of magnitude in $N$.
 - This gives $t_{evap} \propto N^{1.5}$, which exactly reproduces Hawking's $t_{evap} \propto M^3$ (since $N \propto M^2$).
-- The √N overhead suggests a **diffusive process** — like a random walk on a graph with $N$ nodes.
+- ~~The √N overhead suggests a **diffusive process**~~ **Correction (Dec 2):** the √N overhead is the *exact* prefactor identity $C = 640(\ln 2)^{3/2}/\sqrt{\pi} = 208.3739$ (`attack_constant_2084.py`) — it is an algebraic consequence of the Hawking/Bekenstein formulas, not a measured diffusion exponent. 2D diffusion gives $N \ln N$, not $N^{1.5}$ (see [[Spectral Zeta of the Horizon Walk]]).
 
 ---
 
@@ -106,8 +106,8 @@ This page presents the main quantitative findings from the BlackOops computation
 
 **Interpretation:**
 - The overhead is exactly a square root barrier.
-- The constant 208.4 is empirical — no closed-form derivation yet.
-- This suggests the evaporation process is **diffusive**, like Brownian motion or a random walk.
+- ~~The constant 208.4 is empirical — no closed-form derivation yet.~~ **Solved (Dec 2):** $208.4 = 640(\ln 2)^{3/2}/\sqrt{\pi}$ exactly, verified to $5\times10^{-16}$ across the full mass spectrum.
+- ~~This suggests the evaporation process is **diffusive**~~ **Correction (Dec 2):** the constant is a Hawking/Bekenstein prefactor ratio; the diffusion interpretation was a misreading.
 
 ---
 
@@ -144,10 +144,10 @@ This page presents the main quantitative findings from the BlackOops computation
 **Power law fit:** steps $\propto N^{1.962}$ (expected: 2.0 for random walk on $\mathbb{Z}_N$)
 
 **Interpretation:**
-- Alignment follows the expected $O(N^2)$ scaling from random walk theory.
+- Alignment follows the expected $O(N^2)$ scaling from random walk theory **on the 1D ring** (exact mean $N(N+1)/6$).
 - Small discrepancy (1.96 vs 2.0) due to finite sampling and edge effects.
-- Alignment is **harder** than evaporation ($N^{1.96}$ vs $N^{1.5}$) by a factor of $N^{0.46}$.
-- Information stays on the horizon — **holographic principle emerges from combinatorics**.
+- Alignment is **harder** than evaporation ($N^{1.96}$ vs $N^{1.5}$) by a factor of $N^{0.46}$ — **on the ring only**.
+- ~~Information stays on the horizon — **holographic principle emerges from combinatorics**~~ **Correction (Dec 2):** on the 2D periodic grid (which admits the same one-bit-flip Gray rule), alignment is $\frac{N}{\pi}(\ln N + 0.613)$ — *faster* than evaporation ($\sim 10^{-37}$ for a solar-mass BH). The holographic conclusion from this test is an artifact of the 1D geometry; see [[Spectral Zeta of the Horizon Walk]].
 
 ---
 
@@ -246,8 +246,8 @@ This page presents the main quantitative findings from the BlackOops computation
 
 These results support the Gray Code Universe Hypothesis because:
 
-1. **√N overhead** is consistent with Gray code traversal on a hypercube graph (diffusive process).
-2. **N² alignment barrier** naturally produces the holographic principle without ad hoc assumptions.
+1. **√N overhead** ~~is consistent with Gray code traversal on a hypercube graph (diffusive process)~~ **(Dec 2)** is exactly $640(\ln 2)^{3/2}/\sqrt{\pi}\cdot\sqrt{N}$ as a prefactor identity; as graph traversal it is realizable but underdetermined (any exponent in $[1,2]$ is reachable by Gray block-split / aspect ratio).
+2. **N² alignment barrier** ~~naturally produces the holographic principle without ad hoc assumptions~~ **(Dec 2)** holds only on the 1D ring; the 2D grid walk aligns in $N \ln N \ll N^{1.5}$, so this support for holography does not survive the geometry generalization.
 3. **Planck mass special** because $N \approx 1$ — the fundamental unit of the encoder.
 4. **Geometric mean structure** suggests deep relationship between thermal emission and combinatorial alignment.
 5. **No timing attack** means recursive loops are robustly hard to create — singularities are informationally isolated.

@@ -1,0 +1,22 @@
+{
+  "lqg": "bits-per-area matches only after fixing gamma; minimal cell != l_p^2",
+  "gw150914": {
+    "N1": 1.9189463156024503e+80,
+    "N2": 1.4177696724510094e+80,
+    "Nf": 6.028670495885839e+80,
+    "dN": 2.691954507832379e+80,
+    "E_rad_J": 5.541634556573333e+47,
+    "E_rad_over_kT": 4.105909180957014e+79
+  },
+  "kerr_area_ratio": [
+    1.0,
+    0.9330127018922193,
+    0.7179449471770336,
+    0.5705336798983295,
+    0.522355088906108,
+    0.5070708910329591,
+    0.5
+  ],
+  "resistance_check": 1.0,
+  "block_gray": "block-split Gray graphs are exactly the anisotropic tori of the review"
+}

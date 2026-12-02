@@ -8,7 +8,7 @@ This page catalogs unresolved questions, potential tests, and extensions of the 
 
 **Question:** Why is the suppression factor exactly $S = 208.4 \times \sqrt{N}$?
 
-**Current Status:** Empirical observation across 50 orders of magnitude in $N$.
+**Current Status:** ✅ **SOLVED (Dec 2).** $C = 640\,(\ln 2)^{3/2}/\sqrt{\pi} = 208.373856\ldots$ exactly. Derivation in `attack_constant_2084.py`: substituting $t_{evap}$, $N$, $t_p$ and using $\ell_P^2 = \hbar G/c^3$ makes the mass cancel identically; $C$ is fixed by the Hawking prefactor $5120\pi$, the $1/(4\ln 2)$ nats→bits conversion, and Schwarzschild $4\pi$ geometry. Verified to machine precision ($5\times10^{-16}$) from Planck mass to TON 618. Equivalent volume form: $t_{evap}/t_P = 480\,V_s/\ell_P^3$ ($480 \times 4/3 = 640$), with $V_s = \frac{4\pi}{3}r_s^3$ as flat-space bookkeeping. Not a new constant of nature.
 
 **Approaches:**
 - Analyze Gray code traversal on $n$-dimensional hypercube graphs
@@ -22,7 +22,9 @@ This page catalogs unresolved questions, potential tests, and extensions of the 
 
 ### 2. Deriving √N from Gray Code Graph Theory
 
-**Question:** Can we derive the $O = \sqrt{N}$ overhead from first principles of reflected Gray code?
+**Status (Dec 2):** ⚠️ **Underdetermined.** Block-split Gray codes realize *every* hitting-time exponent in $[1,2]$: split $n = n_1 + n_2$ gives exactly the torus $\mathbb{Z}_{2^{n_1}} \times \mathbb{Z}_{2^{n_2}}$, and the $3{:}1$ split gives $H = N^{3/2}/3$. Pure bit-flip Cayley graphs of $(\mathbb{Z}_2)^n$ cannot exceed $O(N\log N)$. So a Gray-code derivation of $\sqrt{N}$ requires an independent principle selecting the $3{:}1$ split (or aspect ratio). See [[Spectral Zeta of the Horizon Walk]].
+
+**Question (revised):** Is there a physical principle that selects the anisotropic / $3{:}1$ block-split geometry for the horizon walk — or is $\sqrt{N}$ purely the Hawking/Bekenstein prefactor ratio (per Q1's solution)?
 
 **What We Know:**
 - Reflected Gray code on $n$ bits has cycle length $2^n$
@@ -92,6 +94,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 
 **Test:** Simulate bit mixing on encoder surface. Does it reproduce $t \sim \ln N$ scaling?
 
+**Result (Dec 2):** ✅ Yes — bit mixing is the coupon collector, $t_{scramble} = n H_n \sim n \ln n$ exactly (measured ratio $\approx 1.000$ for $n = 8 \ldots 512$; see `attack_geometry_scaling.py` Part C). With consistent units (scrambling over the same $N$ horizon bits the alignment walk uses), $t_{align}/t_{scramble} \sim N/(6\ln N) \approx 10^{74}$ for a solar-mass BH. The qualitative gap survives.
+
 **References:**
 - Hayden, P. & Preskill, J. (2007). "Black holes as mirrors." *JHEP* 09, 120
 - Sekino, Y. & Susskind, L. (2008). "Fast Scramblers." *JHEP* 10, 065
@@ -116,6 +120,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 - Evaporation rate vs $J$: does $t_{evap}(J) < t_{evap}(J=0)$?
 - Information extraction: can you extract information via Penrose process?
 - Frame dragging: does it affect alignment probability?
+
+**Partial result (Dec 2, `attack_observables.py`):** at fixed mass, $N(a_*)/N(0) = (1+\sqrt{1-a_*^2})/2$ — extremal spin *halves* the encoder positions while Page's lifetime enhancement grows ($\times 22$ at $a_*=0.99$, $\times 10^2$–$10^3$ near extremality, since $T_H \to 0$). So the encoder predicts $t_{evap}(J) > t_{evap}(0)$ — spin slows unwinding; Penrose extraction is a separate classical channel.
 
 **References:**
 - Kerr, R. P. (1963). "Gravitational Field of a Spinning Mass." *Phys. Rev. Lett.* 11, 237
@@ -190,6 +196,8 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 **Test:**
 - Fit LIGO events (e.g., GW150914: 36 M☉ + 29 M☉ → 62 M☉, 3 M☉ radiated)
 - Check if $\Delta N = 3 M_\odot$ worth of bits matches waveform energy
+
+**Result (Dec 2, `attack_observables.py`):** GW150914: $N_f - (N_1 + N_2) = +2.69\times10^{80}$ bits — the remnant horizon holds *more* bits than the progenitors combined (area theorem: entropy increases 81%). There is no information deficit to radiate; $E_{rad}/(k_B T_H) = 4.1\times10^{79}$ thermal bits is the same order as the horizon increase. Pure GR bookkeeping is consistent; an encoder-specific signature would need sub-percent ringdown precision.
 
 **Data:** LIGO/Virgo/KAGRA public strain data at GWOSC (gwosc.org).
 
@@ -279,7 +287,9 @@ For solar mass: $N \sim 10^{77}$, so $t_{align} \sim 10^{154} \times 10^{-44}$ s
 
 **Bottleneck:** Random walk simulation requires $O(N^2)$ steps, each with random number generation.
 
-**Solutions:**
+**Status (Dec 2):** ✅ **Largely moot — exact spectral sums replace Monte Carlo.** Mean hitting times on the ring, tori, hypercube, and 3D grids are exact one-dimensional sums evaluable in milliseconds at any $N$ (`attack_spectral_zeta.py`, `attack_anisotropic_torus.py`); vectorized NumPy already verified the cycle scaling to $N=2000$ and exact formulas cover arbitrary $N$. GPU Monte Carlo would only help for graphs without spectral symmetry (e.g., noisy/disordered encoders).
+
+**Solutions (if needed for non-symmetric graphs):**
 - CuPy: Drop-in replacement for NumPy on NVIDIA GPUs
 - JAX: JIT compilation + auto-vectorization
 - Numba: CPU parallelization with `@jit` decorator
@@ -315,6 +325,8 @@ where $j$ is spin quantum number, $\gamma \approx 0.2375$ (Immirzi parameter).
 Each bit = one Planck area $l_p^2$ (up to factors of 4π).
 
 **Question:** Are encoder positions = LQG area eigenstates?
+
+**Partial result (Dec 2, `attack_observables.py`):** In the ABCK counting, the smallest puncture ($j=\tfrac12$) has area $A_{1/2} = 4\ln 2\,\ell_P^2$ and carries $\ln 2$ nats $= 1$ bit — so *one LQG puncture = one Bekenstein-Hawking bit exactly* (with $\gamma = \ln 2/(\pi\sqrt{3})$). In the DL/Meissner counting ($\gamma \approx 0.2375$) the minimal cell is $5.17\,\ell_P^2$ per bit. Either way the match is by construction of $\gamma$, and "one position = $\ell_P^2$" is off by $2.77$–$5.17\times$ — the encoder position corresponds to one *bit*, not one Planck area.
 
 **Test:**
 - Map $N$ encoder bits onto LQG spin network
@@ -393,7 +405,7 @@ where $T$ is screen temperature (generalized Unruh temperature).
 
 **Why It Matters:** Community needs agreed-upon test cases to compare predictions.
 
-**Action Item:** Create `black_hole_catalog.json` with masses, uncertainties, references.
+**Action Item:** ✅ **Done (Dec 2).** `black_hole_catalog.json` — 12 reference BHs across stellar (Cygnus X-1, GW150914 components/remnant, Gaia BH3), intermediate (HLX-1, GW190521), supermassive (Sgr A*, M87*, TON 618, NGC 1277), and primordial/theoretical (evaporating PBH, Planck remnant), with uncertainties and citations; all validated to instantiate as `EncoderState`.
 
 **See Also:** [[Known Black Hole Masses [EXTENDED]]]
 

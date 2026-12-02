@@ -204,7 +204,7 @@ The bound ensures $N < \infty$ for any finite mass. There's no such thing as an 
 
 If the encoder has $N$ positions, and the bound saturates at $N = A / (4 l_p^2 \ln 2)$, then releasing all $N$ bits requires traversing all positions via Gray code.
 
-From `test_core.py` Test 1: traversal time scales as $N^{1.5}$ (not $N$) due to overhead. This suggests **diffusive** information release across the 2D horizon surface.
+From `test_core.py` Test 1: traversal time scales as $N^{1.5}$ (not $N$) due to overhead. ~~This suggests **diffusive** information release across the 2D horizon surface.~~ **Correction (Dec 2):** this reading is backwards. Diffusion on an isotropic 2D surface gives mean hitting time $\sim N \ln N$ (effective resistance $R \sim \log N$), *not* $N^{1.5}$. The scaling $N^{1.5}$ requires a quasi-one-dimensional conductor: on a graph, $H = 2N\,R$, and $N^{1.5} \Leftrightarrow R \sim \sqrt{N}$, e.g. a tube with length/circumference $\sim \sqrt{N}$. The $\sqrt{N}$ overhead is *exactly* $640\,(\ln 2)^{3/2}/\sqrt{\pi} \approx 208.37$ — an identity of the Hawking/Bekenstein prefactors (see `attack_constant_2084.py`), not a measured diffusion exponent.
 
 ### 4. Connection to Evaporation Time
 
@@ -228,9 +228,11 @@ This is $\propto M^3$ — matches Hawking's formula.
 
 ### 5. Alignment Probability
 
-From `test_alignment.py` Sim 1: alignment takes $\sim N^2$ steps (random walk). This is **longer than evaporation** ($\sim N^{1.5}$), meaning information cannot reach the singularity before being radiated.
+From `test_alignment.py` Sim 1: alignment takes $\sim N^2$ steps (random walk **on the 1D ring** $\mathbb{Z}_N$; exact mean $N(N+1)/6$, not $N^2/2$). This is **longer than evaporation** ($\sim N^{1.5}$), meaning information cannot reach the singularity before being radiated.
 
-**Implication**: The Bekenstein bound ensures information stays on the horizon (holographic), not inside the volume.
+**Correction (Dec 2)**: this conclusion is geometry-dependent. The same one-bit-flip rule on the 2D periodic grid (Gray labels of the two coordinates concatenated — verified exhaustive Hamming-distance-1 for $L = 2\ldots256$) gives mean alignment time $\frac{N}{\pi}(\ln N + 0.613)$, which grows *slower* than evaporation: for a solar-mass BH, $t_{align}/t_{evap} \sim 10^{-37}$. "Alignment harder than evaporation" is an artifact of restricting the walker to a 1D route across the horizon. See [[Spectral Zeta of the Horizon Walk]].
+
+**Implication (weakened)**: the Bekenstein bound still caps the *amount* of horizon information, but the encoder walk's dynamics do not by themselves keep information on a 2D horizon.
 
 ## Violations and Loopholes
 
